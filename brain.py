@@ -36,7 +36,7 @@ KNOWN_SITES = {
 
 ALLOWED_LLM_COMMANDS = (
     "time", "date", "calculate ", "search ", "browse ", "open ",
-    "note ", "reminder ", "notes", "reminders", "system info", "help",
+    "note ", "reminder ", "notes", "reminders", "system info", "help", "research ", "read ", "compare ",
 )
 
 
@@ -114,6 +114,14 @@ def interpret(text, data):
     m = re.match(r"(?:likh lo|note kar lo|note karo)\s+(.+)", cmd)
     if m:
         return ("command", f"note {m.group(1).strip()}")
+
+    # --- Research naturally ---
+    m = re.match(r"(.+?)\s+(?:ke baare mein batao|ke bare me batao|par research karo)$", cmd)
+    if m:
+        return ("command", f"research {m.group(1).strip()}")
+    m = re.match(r"(.+?)\s+vs\s+(.+?)\s+(?:compare karo|mein kaun better hai)$", cmd)
+    if m:
+        return ("command", f"compare {m.group(1).strip()} vs {m.group(2).strip()}")
 
     # --- Optional LLM brain ---
     llm = ask_llm(raw, data)

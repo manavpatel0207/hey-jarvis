@@ -4,7 +4,7 @@
 
 Hey Jarvis is a Tony Stark-inspired personal AI assistant being built in the open. The goal is simple: one assistant that works on your phone and your computer, understands how you actually speak (English, Hindi and Hinglish), browses the web for you, and gets real tasks done from a single voice command — while you stay in full control.
 
-> Status: **V2 is live — smart brain.** Say "Hey Jarvis", he replies "Yes Boss", then speak naturally in Hinglish or English. He remembers what you tell him. Every version ships here first, one by one to V5.
+> Status: **V3 is live — browser agent.** Say "Hey Jarvis", he replies "Yes Boss", then ask him to research, read a page or compare two things. He browses by himself, read-only and safely. Every version ships here first, one by one to V5.
 
 ## Demo
 
@@ -22,7 +22,7 @@ Boss: note kal assignment submit karna hai
 JARVIS: Note saved: kal assignment submit karna hai
 ```
 
-## What works today (V2)
+## What works today (V3)
 
 | Say / type | Jarvis does |
 | --- | --- |
@@ -49,6 +49,10 @@ JARVIS: Note saved: kal assignment submit karna hai
 | `youtube kholo` / `best laptop dhundho` | Natural Hinglish commands |
 | `25 guna 4 kitna hota hai` | Natural maths |
 | `kaise ho` | Friendly conversation |
+| `research best laptop under 60000` | Jarvis searches and brings top results |
+| `laptop ke baare mein batao` | Same, in natural Hinglish |
+| `read example.com` | Jarvis reads the page and summarises |
+| `compare iphone vs samsung` | Side-by-side comparison |
 
 ## Run it
 
@@ -86,7 +90,7 @@ Privacy note: voice recognition uses the free Google speech service through the 
 - **Custom commands (live in V1):** every user sets their own commands — their own wake name, their own words for any task, and one phrase that runs a routine
 - **Custom voice (live in V1):** every user changes the response audio — voice, speaking speed and reply style
 - **V2 — Smart brain (live):** natural Hinglish/English understanding, long-term memory, optional LLM brain with your own API key (key stays in your environment, never in the repo; the LLM can only pick Jarvis's own safe commands)
-- **V3 — Browser agent:** Jarvis browses by itself — research, compare prices, read pages, prepare forms
+- **V3 — Browser agent (live):** Jarvis browses by itself — research, read pages, compare. Read-only: he never logs in, submits forms or pays; buying and booking always need the Boss
 - **V4 — Phone + computer:** One Jarvis everywhere, morning briefing, student mode (timetable, assignment reminders)
 - **V5 — Full agent:** One command, multi-step tasks planned and finished by Jarvis
 

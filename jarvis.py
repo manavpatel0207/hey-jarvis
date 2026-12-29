@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Hey Jarvis V2 - Voice, text and smart brain
+Hey Jarvis V3 - Voice, smart brain and browser agent
 Say "Hey Jarvis", he replies "Yes Boss", then give the command.
 Run text mode:  python3 jarvis.py
 Run voice mode: python3 voice_jarvis.py   (Mac, see README)
@@ -17,8 +17,10 @@ import urllib.parse
 
 try:
     import brain
+    import browser_agent
 except ImportError:  # brain.py sits next to jarvis.py in the repo
     brain = None
+    browser_agent = None
 
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jarvis_data.json")
 
@@ -217,6 +219,32 @@ def handle(command, data, _depth=0):
         speak(f"You are on {platform.system()} {platform.release()}, "
               f"machine {platform.machine()}, Python {platform.python_version()}.", data)
 
+    elif cmd.startswith("research ") and browser_agent:
+        topic = command[9:].strip()
+        speak(f"Research kar raha hoon, Boss: {topic}", data)
+        try:
+            print(browser_agent.research(topic))
+        except Exception as error:
+            speak(f"Sorry Boss, research nahi ho payi: {error}", data)
+    elif cmd.startswith("read ") and browser_agent:
+        target = command[5:].strip()
+        try:
+            title, summary = browser_agent.read_page(target)
+            speak(f"Boss, page hai: {title}", data)
+            print(summary)
+        except Exception as error:
+            speak(f"Sorry Boss, page nahi khula: {error}", data)
+    elif cmd.startswith("compare ") and browser_agent:
+        rest = command[8:].strip()
+        sides = [part.strip() for part in rest.lower().split(" vs ")]
+        if len(sides) == 2 and all(sides):
+            speak(f"Compare kar raha hoon, Boss: {sides[0]} vs {sides[1]}", data)
+            try:
+                print(browser_agent.compare(sides[0], sides[1]))
+            except Exception as error:
+                speak(f"Sorry Boss, compare nahi ho paya: {error}", data)
+        else:
+            speak("Boss, aise bolo: compare iphone vs samsung", data)
     elif cmd.startswith(("search ", "google ", "browse ", "dhundho ", "khojo ")):
         query = command.strip().split(" ", 1)[1]
         if "." in query and " " not in query:
@@ -267,7 +295,7 @@ def handle(command, data, _depth=0):
 def main():
     data = load_data()
     settings = settings_of(data)
-    speak(f"Hey Jarvis V2 online. {settings['reply']}, boliye kya karna hai? ('help' for commands)", data)
+    speak(f"Hey Jarvis V3 online. {settings['reply']}, boliye kya karna hai? ('help' for commands)", data)
     while True:
         try:
             command = input("Boss: ")
