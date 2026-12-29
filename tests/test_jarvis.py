@@ -31,3 +31,29 @@ def test_note_saved(capsys):
 def test_search_builds_url(capsys):
     out, _ = run("search tony stark jarvis", capsys)
     assert "tony+stark+jarvis" in out or "Browsing" in out
+
+
+def test_custom_command(capsys):
+    data = jarvis.default_data()
+    jarvis.handle("add command study mode = note study time", data)
+    capsys.readouterr()
+    jarvis.handle("study mode", data)
+    out = capsys.readouterr().out
+    assert data["notes"][-1]["text"] == "study time"
+    assert "Note saved" in out
+
+
+def test_change_voice_and_reply(capsys):
+    data = jarvis.default_data()
+    jarvis.handle("set voice Samantha", data)
+    jarvis.handle("set reply Ji Boss", data)
+    capsys.readouterr()
+    jarvis.handle("hey jarvis", data)
+    out = capsys.readouterr().out
+    assert data["settings"]["voice"] == "Samantha"
+    assert "Ji Boss" in out
+
+
+def test_safe_calculate_rejects_code(capsys):
+    out, _ = run("calculate __import__('os')", capsys)
+    assert "nahi ho paya" in out
