@@ -57,3 +57,21 @@ def test_change_voice_and_reply(capsys):
 def test_safe_calculate_rejects_code(capsys):
     out, _ = run("calculate __import__('os')", capsys)
     assert "nahi ho paya" in out
+
+
+def test_brain_memory(capsys):
+    data = jarvis.default_data()
+    jarvis.handle("mera naam Manav hai", data)
+    capsys.readouterr()
+    jarvis.handle("mera naam kya hai", data)
+    assert "Manav" in capsys.readouterr().out
+
+
+def test_brain_natural_maths(capsys):
+    out, _ = run("25 guna 4 kitna hota hai", capsys)
+    assert "100" in out
+
+
+def test_brain_natural_open(capsys):
+    out, _ = run("youtube kholo", capsys)
+    assert "youtube" in out.lower()
