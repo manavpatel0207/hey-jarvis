@@ -95,3 +95,18 @@ def test_student_mode_and_briefing(capsys):
     assert "maths" in capsys.readouterr().out
     jarvis.handle("morning briefing", data)
     assert "Good morning" in capsys.readouterr().out
+
+
+def test_agent_multi_step(capsys):
+    data = jarvis.default_data()
+    jarvis.handle("agent note college jana hai aur reminder assignment", data)
+    out = capsys.readouterr().out
+    assert "Done Boss" in out
+    assert data["notes"] and data["reminders"]
+    assert len(data["action_log"]) == 2
+
+
+def test_agent_stops_for_sensitive(capsys):
+    data = jarvis.default_data()
+    jarvis.handle("agent note test aur payment karo", data)
+    assert "confirmation" in capsys.readouterr().out
