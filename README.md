@@ -4,7 +4,7 @@
 
 Hey Jarvis is a Tony Stark-inspired personal AI assistant being built in the open. The goal is simple: one assistant that works on your phone and your computer, understands how you actually speak (English, Hindi and Hinglish), browses the web for you, and gets real tasks done from a single voice command — while you stay in full control.
 
-> Status: **V1 is live — voice mode.** Say "Hey Jarvis", he replies "Yes Boss", then give the command by voice. Smart brain and full agent mode are on the roadmap below. Every version ships here first, one by one to V5.
+> Status: **V2 is live — smart brain.** Say "Hey Jarvis", he replies "Yes Boss", then speak naturally in Hinglish or English. He remembers what you tell him. Every version ships here first, one by one to V5.
 
 ## Demo
 
@@ -22,7 +22,7 @@ Boss: note kal assignment submit karna hai
 JARVIS: Note saved: kal assignment submit karna hai
 ```
 
-## What works today (V1)
+## What works today (V2)
 
 | Say / type | Jarvis does |
 | --- | --- |
@@ -43,6 +43,12 @@ JARVIS: Note saved: kal assignment submit karna hai
 | `set reply Ji Boss` | Changes the wake reply |
 | `set wake name friday` | Changes the wake name |
 | `settings` / `my commands` | Shows your setup |
+| `mera naam Manav hai` | Jarvis remembers your name |
+| `mera naam kya hai` / `kya yaad hai` | Jarvis recalls his memory |
+| `yaad rakho kal college 9 baje hai` | Saves a fact |
+| `youtube kholo` / `best laptop dhundho` | Natural Hinglish commands |
+| `25 guna 4 kitna hota hai` | Natural maths |
+| `kaise ho` | Friendly conversation |
 
 ## Run it
 
@@ -63,6 +69,15 @@ python3 voice_jarvis.py
 
 Allow microphone permission when macOS asks. Then say **"Hey Jarvis"**, wait for **"Yes Boss"**, and give your command. Say "stop" to quit.
 
+### Optional LLM brain
+
+The offline brain works with no key. For smarter answers, set your own key before running:
+
+```bash
+export JARVIS_LLM_API_KEY="your-key"
+python3 jarvis.py
+```
+
 Privacy note: voice recognition uses the free Google speech service through the SpeechRecognition library, so your spoken command is sent there to become text. Nothing else leaves your computer. An offline voice engine is on the roadmap.
 
 ## Roadmap
@@ -70,7 +85,7 @@ Privacy note: voice recognition uses the free Google speech service through the 
 - **V1 — Voice (live):** "Hey Jarvis → Yes Boss", speech-to-text, spoken replies, Hinglish commands
 - **Custom commands (live in V1):** every user sets their own commands — their own wake name, their own words for any task, and one phrase that runs a routine
 - **Custom voice (live in V1):** every user changes the response audio — voice, speaking speed and reply style
-- **V2 — Smart brain:** LLM tool-calling, natural conversation, long-term memory
+- **V2 — Smart brain (live):** natural Hinglish/English understanding, long-term memory, optional LLM brain with your own API key (key stays in your environment, never in the repo; the LLM can only pick Jarvis's own safe commands)
 - **V3 — Browser agent:** Jarvis browses by itself — research, compare prices, read pages, prepare forms
 - **V4 — Phone + computer:** One Jarvis everywhere, morning briefing, student mode (timetable, assignment reminders)
 - **V5 — Full agent:** One command, multi-step tasks planned and finished by Jarvis
