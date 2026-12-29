@@ -4,7 +4,7 @@
 
 Hey Jarvis is a Tony Stark-inspired personal AI assistant being built in the open. The goal is simple: one assistant that works on your phone and your computer, understands how you actually speak (English, Hindi and Hinglish), browses the web for you, and gets real tasks done from a single voice command — while you stay in full control.
 
-> Status: **V4 is live — phone + Mac app.** One Jarvis everywhere: HUD app with setup inside it, morning briefing and student mode. Every version ships here first, one by one to V5.
+> Status: **V5 is live — full agent.** One command, many steps: Jarvis plans, executes, logs every action, and stops for your confirmation on anything sensitive. Built in public, one version at a time: V0 → V5.
 
 ## Demo
 
@@ -22,7 +22,7 @@ Boss: note kal assignment submit karna hai
 JARVIS: Note saved: kal assignment submit karna hai
 ```
 
-## What works today (V4)
+## What works today (V5)
 
 | Say / type | Jarvis does |
 | --- | --- |
@@ -56,6 +56,8 @@ JARVIS: Note saved: kal assignment submit karna hai
 | `morning briefing` | Date, lectures and reminders in one reply |
 | `timetable monday 9 baje maths` | Student mode: save lectures |
 | `aaj ke lectures` | Today's lectures |
+| `agent morning briefing aur aaj ke lectures aur note college jana hai` | Full agent: plan + all steps |
+| `action log` | Everything Jarvis did, with time |
 
 ## Run it
 
@@ -108,7 +110,14 @@ Privacy note: voice recognition uses the free Google speech service through the 
 - **V2 — Smart brain (live):** natural Hinglish/English understanding, long-term memory, optional LLM brain with your own API key (key stays in your environment, never in the repo; the LLM can only pick Jarvis's own safe commands)
 - **V3 — Browser agent (live):** Jarvis browses by itself — research, read pages, compare. Read-only: he never logs in, submits forms or pays; buying and booking always need the Boss
 - **V4 — Phone + Mac app (live):** HUD app, in-app setup (wake name, voice, custom commands), morning briefing, student mode. Native iOS app next after V5
-- **V5 — Full agent:** One command, multi-step tasks planned and finished by Jarvis
+- **V5 — Full agent (live):** One command, multi-step tasks planned, executed and logged by Jarvis; money, messages, deletions and logins always stop for the Boss's confirmation
+
+## Next after V5
+
+- Native iOS app (App Store) with wake phrase
+- Offline voice engine
+- Camera/screen vision
+- Demo video and releases
 
 ## Safety by design
 

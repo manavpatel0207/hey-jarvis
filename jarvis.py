@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Hey Jarvis V4 - Voice, brain, browser agent and phone+Mac app
+Hey Jarvis V5 - Full agent
 Say "Hey Jarvis", he replies "Yes Boss", then give the command.
 Run text mode:  python3 jarvis.py
 Run voice mode: python3 voice_jarvis.py   (Mac, see README)
@@ -18,9 +18,11 @@ import urllib.parse
 try:
     import brain
     import browser_agent
+    import agent as agent_module
 except ImportError:  # brain.py sits next to jarvis.py in the repo
     brain = None
     browser_agent = None
+    agent_module = None
 
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jarvis_data.json")
 
@@ -221,6 +223,22 @@ def handle(command, data, _depth=0):
         speak(f"You are on {platform.system()} {platform.release()}, "
               f"machine {platform.machine()}, Python {platform.python_version()}.", data)
 
+    elif cmd.startswith("agent ") and agent_module:
+        task = command[6:].strip()
+        report = agent_module.run_agent(
+            task, data, lambda step: handle(step, data, _depth=1))
+        save_data(data)
+        print(report)
+        speak("Agent ka kaam ho gaya, Boss." if "Done Boss" in report
+              else "Boss, agent report dekh lo.", data)
+    elif cmd in ("action log", "log dikhao", "kya kya kiya"):
+        entries = data.get("action_log", [])[-10:]
+        if entries:
+            for e in entries:
+                print(f"{e['time']}  {e['status']}  {e['step']}")
+            speak(f"Boss, last {len(entries)} actions dikha diye.", data)
+        else:
+            speak("Boss, action log abhi khaali hai.", data)
     elif cmd in ("morning briefing", "briefing", "subah ki briefing", "aaj ka plan"):
         now = datetime.datetime.now()
         name = data.get("memory", {}).get("name", "Boss")
@@ -327,7 +345,7 @@ def handle(command, data, _depth=0):
 def main():
     data = load_data()
     settings = settings_of(data)
-    speak(f"Hey Jarvis V4 online. {settings['reply']}, boliye kya karna hai? ('help' for commands)", data)
+    speak(f"Hey Jarvis V5 online. {settings['reply']}, boliye kya karna hai? ('help' for commands)", data)
     while True:
         try:
             command = input("Boss: ")
