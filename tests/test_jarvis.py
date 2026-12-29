@@ -83,3 +83,15 @@ def test_browser_agent_parsing(monkeypatch):
                         lambda url: "<title>Example</title><p>Hello</p>")
     title, summary = browser_agent.read_page("example.com")
     assert title == "Example" and "Hello" in summary
+
+
+def test_student_mode_and_briefing(capsys):
+    import datetime
+    data = jarvis.default_data()
+    day = datetime.datetime.now().strftime("%A").lower()
+    jarvis.handle(f"timetable {day} 9 baje maths", data)
+    capsys.readouterr()
+    jarvis.handle("aaj ke lectures", data)
+    assert "maths" in capsys.readouterr().out
+    jarvis.handle("morning briefing", data)
+    assert "Good morning" in capsys.readouterr().out
