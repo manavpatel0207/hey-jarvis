@@ -75,3 +75,11 @@ def test_brain_natural_maths(capsys):
 def test_brain_natural_open(capsys):
     out, _ = run("youtube kholo", capsys)
     assert "youtube" in out.lower()
+
+
+def test_browser_agent_parsing(monkeypatch):
+    import browser_agent
+    monkeypatch.setattr(browser_agent, "_fetch",
+                        lambda url: "<title>Example</title><p>Hello</p>")
+    title, summary = browser_agent.read_page("example.com")
+    assert title == "Example" and "Hello" in summary
