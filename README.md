@@ -50,6 +50,7 @@ No dependencies. Python 3.8+ is enough. On a Mac, `JARVIS_VOICE=1 python3 jarvis
 ## Roadmap
 
 - **V1 — Voice:** "Hey Jarvis → Yes Boss", speech-to-text and a British-style voice, Hinglish commands
+- **Custom commands:** every user sets their own commands — their own wake name, their own words for any task, and one phrase that runs a whole routine (for example, "study mode" opens notes, starts a timer and silences notifications)
 - **V2 — Smart brain:** LLM tool-calling, natural conversation, long-term memory
 - **V3 — Browser agent:** Jarvis browses by itself — research, compare prices, read pages, prepare forms
 - **V4 — Phone + computer:** One Jarvis everywhere, morning briefing, student mode (timetable, assignment reminders)
