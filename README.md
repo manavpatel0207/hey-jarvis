@@ -4,7 +4,7 @@
 
 Hey Jarvis is a Tony Stark-inspired personal AI assistant being built in the open. The goal is simple: one assistant that works on your phone and your computer, understands how you actually speak (English, Hindi and Hinglish), browses the web for you, and gets real tasks done from a single voice command — while you stay in full control.
 
-> Status: **V3 is live — browser agent.** Say "Hey Jarvis", he replies "Yes Boss", then ask him to research, read a page or compare two things. He browses by himself, read-only and safely. Every version ships here first, one by one to V5.
+> Status: **V4 is live — phone + Mac app.** One Jarvis everywhere: HUD app with setup inside it, morning briefing and student mode. Every version ships here first, one by one to V5.
 
 ## Demo
 
@@ -22,7 +22,7 @@ Boss: note kal assignment submit karna hai
 JARVIS: Note saved: kal assignment submit karna hai
 ```
 
-## What works today (V3)
+## What works today (V4)
 
 | Say / type | Jarvis does |
 | --- | --- |
@@ -53,6 +53,9 @@ JARVIS: Note saved: kal assignment submit karna hai
 | `laptop ke baare mein batao` | Same, in natural Hinglish |
 | `read example.com` | Jarvis reads the page and summarises |
 | `compare iphone vs samsung` | Side-by-side comparison |
+| `morning briefing` | Date, lectures and reminders in one reply |
+| `timetable monday 9 baje maths` | Student mode: save lectures |
+| `aaj ke lectures` | Today's lectures |
 
 ## Run it
 
@@ -73,6 +76,19 @@ python3 voice_jarvis.py
 
 Allow microphone permission when macOS asks. Then say **"Hey Jarvis"**, wait for **"Yes Boss"**, and give your command. Say "stop" to quit.
 
+### App mode — phone + Mac (V4)
+
+```bash
+python3 app.py          # Mac: open http://127.0.0.1:8765
+python3 app.py --lan    # phone too, same Wi-Fi, private token link
+```
+
+Open the link, add it to your home screen, and set Jarvis up inside the
+app: wake name, response voice with preview, reply style and custom
+commands. Same memory, notes and timetable on phone and Mac. The LAN
+link carries a random token — never share it publicly. A native iOS app
+is the next step after V5.
+
 ### Optional LLM brain
 
 The offline brain works with no key. For smarter answers, set your own key before running:
@@ -91,7 +107,7 @@ Privacy note: voice recognition uses the free Google speech service through the 
 - **Custom voice (live in V1):** every user changes the response audio — voice, speaking speed and reply style
 - **V2 — Smart brain (live):** natural Hinglish/English understanding, long-term memory, optional LLM brain with your own API key (key stays in your environment, never in the repo; the LLM can only pick Jarvis's own safe commands)
 - **V3 — Browser agent (live):** Jarvis browses by itself — research, read pages, compare. Read-only: he never logs in, submits forms or pays; buying and booking always need the Boss
-- **V4 — Phone + computer:** One Jarvis everywhere, morning briefing, student mode (timetable, assignment reminders)
+- **V4 — Phone + Mac app (live):** HUD app, in-app setup (wake name, voice, custom commands), morning briefing, student mode. Native iOS app next after V5
 - **V5 — Full agent:** One command, multi-step tasks planned and finished by Jarvis
 
 ## Safety by design

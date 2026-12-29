@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Hey Jarvis V3 - Voice, smart brain and browser agent
+Hey Jarvis V4 - Voice, brain, browser agent and phone+Mac app
 Say "Hey Jarvis", he replies "Yes Boss", then give the command.
 Run text mode:  python3 jarvis.py
 Run voice mode: python3 voice_jarvis.py   (Mac, see README)
@@ -41,6 +41,7 @@ def default_data():
         "settings": dict(DEFAULT_SETTINGS),
         "custom_commands": {},   # "study mode" -> "note study time"
         "memory": {},            # facts Jarvis remembers about the user
+        "timetable": {},         # student mode: day -> [lectures]
     }
 
 
@@ -106,6 +107,7 @@ def handle(command, data, _depth=0):
     data.setdefault("reminders", [])
     data.setdefault("custom_commands", {})
     data.setdefault("memory", {})
+    data.setdefault("timetable", {})
     data["settings"] = settings_of(data)
     settings = data["settings"]
 
@@ -219,6 +221,36 @@ def handle(command, data, _depth=0):
         speak(f"You are on {platform.system()} {platform.release()}, "
               f"machine {platform.machine()}, Python {platform.python_version()}.", data)
 
+    elif cmd in ("morning briefing", "briefing", "subah ki briefing", "aaj ka plan"):
+        now = datetime.datetime.now()
+        name = data.get("memory", {}).get("name", "Boss")
+        day = now.strftime("%A").lower()
+        lectures = data.get("timetable", {}).get(day, [])
+        lines = [f"Good morning {name}. Aaj {now.strftime('%A, %d %B')} hai, "
+                 f"time {now.strftime('%I:%M %p')}."]
+        lines.append("Aaj ke lectures: " + (", ".join(lectures) if lectures else "koi lecture set nahi hai"))
+        reminders = data.get("reminders", [])
+        lines.append("Reminders: " + (", ".join(r["text"] for r in reminders[-3:]) if reminders else "koi reminder nahi"))
+        speak(" ".join(lines), data)
+    elif cmd.startswith("timetable "):
+        # timetable monday 9 baje maths
+        rest = command[10:].strip()
+        parts = rest.split(None, 1)
+        if len(parts) == 2:
+            day, lecture = parts[0].lower(), parts[1]
+            data.setdefault("timetable", {}).setdefault(day, []).append(lecture)
+            save_data(data)
+            speak(f"Done Boss. {day.title()} ko {lecture} timetable mein add kar diya.", data)
+        else:
+            speak("Boss, aise bolo: timetable monday 9 baje maths", data)
+    elif cmd in ("aaj ke lectures", "today lectures", "mera timetable", "timetable"):
+        day = datetime.datetime.now().strftime("%A").lower()
+        lectures = data.get("timetable", {}).get(day, [])
+        if lectures:
+            speak(f"Boss, aaj ({day.title()}) ke lectures: " + ", ".join(lectures), data)
+        else:
+            speak("Boss, aaj ka timetable set nahi hai. Bolo: timetable "
+                  f"{day} 9 baje maths", data)
     elif cmd.startswith("research ") and browser_agent:
         topic = command[9:].strip()
         speak(f"Research kar raha hoon, Boss: {topic}", data)
@@ -295,7 +327,7 @@ def handle(command, data, _depth=0):
 def main():
     data = load_data()
     settings = settings_of(data)
-    speak(f"Hey Jarvis V3 online. {settings['reply']}, boliye kya karna hai? ('help' for commands)", data)
+    speak(f"Hey Jarvis V4 online. {settings['reply']}, boliye kya karna hai? ('help' for commands)", data)
     while True:
         try:
             command = input("Boss: ")
